@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{%- assign p = page -%}
+<main class="wrap case" id="content">
+<a class="back top" href="{{ '/' | relative_url }}">Back to Homepage</a>
+<div class="case-head col reveal">
+  <p class="small muted">{{ p.client | escape }}{% if p.year and p.year != "" %}{% include slash.html %}{{ p.year | escape }}{% endif %}</p>
+  <h1>{{ p.title | escape }}</h1>
+  <p class="muted">{{ p.summary | escape }}</p>
+</div>
+{% if p.image and p.image != "" %}<img class="hero-img reveal" src="{{ p.image | relative_url }}" alt="{{ p.image_description | escape }}">{% endif %}
+<div class="col">
+  <div class="prose reveal">{% include paragraphs.html text=p.story %}{% include paragraphs.html text=p.results %}
+  </div>
+  {% if p.goal and p.goal != "" %}<div class="goal reveal">
+    <h3 class="muted">Project goal:</h3>
+    <h3>{{ p.goal | escape }}</h3>
+  </div>{% endif %}
+  <dl class="facts{% if p.client.size > 20 %} long{% endif %} reveal">
+    <div><dt>Client</dt><dd>{{ p.client | escape }}</dd></div>
+    {% if p.year and p.year != "" %}<div><dt>Year</dt><dd>{{ p.year | escape }}</dd></div>{% endif %}
+    {% if p.stack and p.stack != "" %}<div><dt>Stack</dt><dd>{{ p.stack | escape }}</dd></div>{% endif %}
+  </dl>
+</div>
+<a class="back end" href="{{ '/' | relative_url }}">Back to Homepage</a>
+</main>

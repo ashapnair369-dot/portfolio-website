@@ -1,0 +1,143 @@
+# The editing screens Asha sees at app.pagescms.org
+media:
+  - name: uploads
+    label: Pictures and files
+    input: assets/uploads
+    output: /assets/uploads
+    extensions: [jpg, jpeg, png, webp, pdf]
+    rename: safe
+    maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: home
+    label: Home page intro
+    type: file
+    path: _data/home.yml
+    operations: false
+    fields:
+      - name: photo
+        label: Your photo
+        type: image
+        description: A square photo works best.
+        options: { extensions: [jpg, jpeg, png, webp] }
+      - { name: headline, label: Headline, type: text, required: true }
+      - { name: looking_for, label: Roles you are open to, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: language, label: Languages, type: string }
+      - name: about
+        label: About
+        type: text
+        required: true
+        description: Press Enter to start a new paragraph.
+      - name: job_title
+        label: Job title for Google
+        type: string
+        description: Shown after your name in search results and on the browser tab.
+      - name: search_description
+        label: Short description for Google
+        type: text
+        description: One sentence, shown under your name in search results.
+
+  - name: work
+    label: Work history
+    type: file
+    path: _data/work.yml
+    operations: false
+    fields:
+      - name: jobs
+        label: Jobs
+        type: object
+        description: Shown on the site in this order. Put your newest job at the top.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.company} ({fields.start} - {fields.end})'
+        fields:
+          - { name: company, label: Company, type: string, required: true }
+          - { name: role, label: Job title, type: string, required: true }
+          - { name: start, label: Started, type: string, required: true, description: 'For example: Sep 2026' }
+          - { name: end, label: Ended, type: string, description: 'For example: Aug 2026. For your current job, type Present.' }
+          - { name: points, label: Bullet points, type: text, list: true }
+
+  - name: projects
+    label: Portfolio projects
+    type: collection
+    path: _projects
+    format: yaml-frontmatter
+    subfolders: false
+    filename: '{primary}.md'
+    create: { label: Add a project }
+    operations: { rename: false }
+    view:
+      fields: [title, client, order, published]
+      primary: title
+      sort: [order, title]
+      search: [title, client]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Project name, type: string, required: true }
+      - name: published
+        label: Show on the website
+        type: boolean
+        default: true
+        description: Turn off to hide a project without deleting it.
+      - name: order
+        label: Position
+        type: number
+        default: 0
+        description: The lowest number comes first on the home page.
+      - { name: summary, label: Short summary, type: text, required: true, description: One sentence. Shown on the home page and at the top of the project page. }
+      - name: image
+        label: Picture
+        type: image
+        description: A wide picture works best, about 1500 x 950.
+        options: { extensions: [jpg, jpeg, png, webp] }
+      - { name: image_description, label: Describe the picture, type: string, description: Read aloud to people who cannot see it. }
+      - { name: client, label: Client or company, type: string, required: true }
+      - { name: year, label: Years, type: string, description: 'For example: 2025-2026' }
+      - { name: story, label: What you did, type: text, required: true, description: Press Enter to start a new paragraph. }
+      - { name: results, label: Achievements, type: text }
+      - { name: goal, label: Project goal, type: text }
+      - { name: stack, label: Tools used, type: text }
+
+  - name: tools
+    label: Tools
+    type: file
+    path: _data/tools.yml
+    operations: false
+    fields:
+      - name: groups
+        label: Groups
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}'
+        fields:
+          - { name: title, label: Group name, type: string, required: true }
+          - { name: items, label: Tools, type: string, list: true }
+
+  - name: contact
+    label: Contact and resume
+    type: file
+    path: _data/contact.yml
+    operations: false
+    fields:
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: tagline, label: Availability line, type: string }
+      - name: email
+        label: Email
+        type: string
+        required: true
+        pattern: { regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$', message: Please enter a full email address. }
+      - { name: linkedin, label: LinkedIn link, type: string }
+      - { name: resume_link, label: Resume link, type: string, description: The Google Drive link to your resume. }
+      - name: resume_file
+        label: Resume PDF
+        type: file
+        description: Optional. If you upload a PDF here, the site uses it instead of the link above.
+        options: { extensions: [pdf] }

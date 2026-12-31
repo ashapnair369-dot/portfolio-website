@@ -1,0 +1,5 @@
+{%- assign c = site.data.contact -%}
+{%- assign cv = c.resume_link -%}
+{%- if c.resume_file and c.resume_file != "" %}{% assign cv = c.resume_file | relative_url %}{% endif -%}
+{%- if c.linkedin and c.linkedin != "" %}<a href="{{ c.linkedin | escape }}">LinkedIn</a>{% if cv and cv != "" %}{% include slash.html %}{% endif %}{% endif -%}
+{%- if cv and cv != "" %}<a href="{{ cv | escape }}">Resume</a>{% endif -%}

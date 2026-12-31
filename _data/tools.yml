@@ -1,0 +1,16 @@
+groups:
+- title: Planning and Delivery
+  items:
+  - Jira
+  - Confluence
+  - Microsoft Project
+- title: Service Management
+  items:
+  - ServiceNow
+  - Jira Service Desk
+  - Power BI
+- title: Cloud & Collaboration
+  items:
+  - Azure DevOps
+  - AWS and Azure
+  - Slack and Microsoft Teams

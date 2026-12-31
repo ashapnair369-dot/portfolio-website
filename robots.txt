@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashapradeep.com/sitemap.xml

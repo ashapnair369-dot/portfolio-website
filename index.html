@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{%- assign h = site.data.home -%}
+{%- assign c = site.data.contact -%}
+<main class="wrap home" id="content">
+<section class="hero reveal">
+  <div class="id">
+    {% if h.photo and h.photo != "" %}<img src="{{ h.photo | relative_url }}" alt="Portrait of {{ c.name | escape }}">{% endif %}
+    <h1>{{ c.name | escape }}</h1>
+  </div>
+  <p class="lead">{{ h.headline | escape }}</p>
+  <p class="muted">{{ h.looking_for | escape }}</p>
+  <div class="meta">
+    <p>{{ h.location | escape }}{% if h.language and h.language != "" %}{% include slash.html %}{{ h.language | escape }}{% endif %}</p>
+    <p class="small strong">{% include links.html %}</p>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="reveal">About</h2>
+  <div class="prose reveal">{% include paragraphs.html text=h.about %}
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2 class="reveal">Work History</h2>
+{%- for job in site.data.work.jobs %}
+  <article class="job reveal">
+    <header>
+      <h3>{{ job.company | escape }}{% include slash.html %}<span class="muted">{{ job.role | escape }}</span></h3>
+      <p>{{ job.start | escape }}{% if job.end and job.end != "" %} <span class="dash">-</span> {{ job.end | escape }}{% endif %}</p>
+    </header>
+    <ul>
+    {%- for point in job.points %}
+      <li>{{ point | escape }}</li>
+    {%- endfor %}
+    </ul>
+  </article>
+{%- endfor %}
+</section>
+
+<section id="portfolio">
+  <h2 class="reveal">Portfolio</h2>
+  <div class="cards">
+{%- assign projects = site.projects | sort: "order", "last" %}
+{%- for p in projects %}
+    <a class="card reveal" href="{{ p.url | relative_url }}">
+      {% if p.image and p.image != "" %}<div class="shot"><img src="{{ p.image | relative_url }}" alt="{{ p.image_description | escape }}" loading="lazy"></div>{% endif %}
+      <h3>{{ p.title | escape }}</h3>
+      <p>{{ p.summary | escape }}</p>
+      <p class="small">{{ p.client | escape }}{% if p.year and p.year != "" %}{% include slash.html %}{{ p.year | escape }}{% endif %}</p>
+    </a>
+{%- endfor %}
+  </div>
+</section>
+
+<section id="tools">
+  <h2 class="reveal">Tools</h2>
+  <div class="tools reveal">
+{%- for g in site.data.tools.groups %}
+    <div>
+      <h3>{{ g.title | escape }}</h3>
+      <ul>{% for t in g.items %}<li>{{ t | escape }}</li>{% endfor %}</ul>
+    </div>
+{%- endfor %}
+  </div>
+</section>
+</main>

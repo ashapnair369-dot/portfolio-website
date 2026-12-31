@@ -1,0 +1,33 @@
+jobs:
+- company: The Veritas Healthcare Solutions
+  role: IT Project Manager
+  start: Sep 2026
+  end: Present
+  points:
+  - Managed 3-5 concurrent IT SaaS and cybersecurity PMO initiatives, overseeing scheduling, documentation, risk tracking, and stakeholder coordination. Ensured a 90%+ on-time delivery rate by managing requirements, development, QA, and release readiness.
+  - Centralized action items and dependencies in Jira for 5-10+ stakeholders, reducing missed follow-ups by 15-20% and saving 2-3 hours per week by eliminating manual status follow-ups and reconciliation.
+  - Facilitated client and stakeholder meetings, giving clear visibility into outstanding items and owners. Introduced an AI-assisted design QA process that reduced review cycles from 3 days to 4 hours.
+- company: FindMe
+  role: IT Project Manager
+  start: Jun 2026
+  end: Aug 2026
+  points:
+  - Orchestrated day-to-day coordination of 3 portfolio for website and mobile application initiatives, collaborating with 20 cross-functional team members across development, QA, and UI/UX.
+  - Spearheaded process improvements, standardizing daily updates and centralizing action items in ClickUp, improving task visibility by 25-30%.
+  - Analyzed project planning and risk management for initiatives, ensuring 90%+ on-time completion rate for assigned deliverables.
+- company: The Veritas Healthcare Solutions
+  role: IT Project Manager
+  start: Jun 2025
+  end: May 2026
+  points:
+  - Delivered 2 concurrent cloud and SaaS IoT platform initiatives with 98% on-time delivery and 99.9% platform availability. I led cross-functional teams of 25+ engineers using sprint cadences, risk registers, dependency tracking, pre-release validation, security reviews, and rollback planning.
+  - Reduced production incident resolution time by 23% and post-release incidents by 15%. I formalized incident triage and root-cause analysis, integrated ServiceNow data with sprint retrospectives, led Agile adoption with 8 retrospectives, and standardized deployment checklists.
+  - Improved resource utilization by 22% and reduced project cost variance by 18%. I restructured sprint capacity planning, built Jira and Power BI workload dashboards, monitored burn rates, and enforced milestone-based vendor deliverables.
+- company: Continuserve
+  role: IT Service Delivery Manager
+  start: Apr 2018
+  end: Jul 2024
+  points:
+  - Led a team of 32 IT professionals across 12+ customer accounts, delivering 30+ Agile sprints and 7+ projects on time and within budget using Jira and Confluence. This produced 20% faster delivery on complex Salesforce integrations and a 4.7/5 customer satisfaction rating.
+  - Cut incident resolution time by 30% across 9+ platforms, including Salesforce, NetSuite, and Workday, and reduced system downtime by 20% by implementing ITIL best practices with Jira Service Desk. Coordinated engineering and development teams to resolve 60+ escalated incidents.
+  - Migrated three on-premise data centers and Jira instances to a secure cloud environment with zero data loss and only 45 minutes of downtime for critical systems. This achieved 99.95% availability, reduced server latency by 20%, and saved about 15 hours per week through workflow automation. Built 7 Power BI dashboards used by 150+ people.

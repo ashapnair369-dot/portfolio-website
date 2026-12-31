@@ -1,0 +1,3 @@
+{%- assign lines = include.text | newline_to_br | split: "<br />" -%}
+{%- for line in lines %}{% assign l = line | strip %}{% if l != "" %}
+    <p>{{ l | escape }}</p>{% endif %}{% endfor %}

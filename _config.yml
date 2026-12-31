@@ -1,0 +1,10 @@
+title: Asha Pradeep
+url: https://ashapradeep.com
+collections:
+  projects:
+    output: true
+    permalink: /portfolio/:path/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+exclude: [README.md]

@@ -1,0 +1,60 @@
+{%- assign c = site.data.contact -%}
+{%- assign h = site.data.home -%}
+{%- if page.url == "/" %}{% capture title %}{{ c.name }}{% if h.job_title and h.job_title != "" %} | {{ h.job_title }}{% endif %}{% endcapture %}
+{%- else %}{% capture title %}{{ page.title }} | {{ c.name }}{% endcapture %}{% endif -%}
+{%- assign description = page.summary | default: h.search_description | strip_newlines -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title | escape }}</title>
+<meta name="description" content="{{ description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/social-card.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f0ea">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/fraunces.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<script>document.documentElement.classList.add('js')</script>
+<script src="{{ '/assets/script.js' | relative_url }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="nav">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ c.name | escape }}</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="contact"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><path d="M0 2h24M0 10h24M0 18h24" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="contact" id="contact">
+      {% if c.tagline and c.tagline != "" %}<span class="small muted">{{ c.tagline | escape }}</span>{% include slash.html %}{% endif %}
+      <a class="strong" href="mailto:{{ c.email | escape }}">{{ c.email | escape }}</a>
+      <button class="copy" type="button" data-email="{{ c.email | escape }}" aria-live="polite">Copy</button>
+    </div>
+  </div>
+</div>
+{{ content }}
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="brand">{{ c.name | escape }}</p>
+        <p class="muted">{{ c.tagline | escape }}</p>
+      </div>
+      <div class="contact">
+        <a class="strong" href="mailto:{{ c.email | escape }}">{{ c.email | escape }}</a>
+        <button class="copy" type="button" data-email="{{ c.email | escape }}" aria-live="polite">Copy</button>
+      </div>
+    </div>
+    <div class="foot-end">
+      <p class="strong">{% include links.html %}</p>
+      <p class="muted">© {{ site.time | date: "%Y" }} {{ c.name | escape }}</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
